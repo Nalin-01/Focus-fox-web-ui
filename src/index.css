@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-cream: #F6DFB8;
+    --text-main: #15191A;
+    --accent-orange: #FF6B00;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    background-color: var(--bg-cream);
+    color: var(--text-main);
+    overflow-x: hidden;
+  }
+}
+
+/* Fan Carousel Card Specific Styles */
+.fan-layout {
+  perspective: 1200px;
+}
+
+.fan-card {
+  position: absolute;
+  width: 11.5rem;
+  height: 23rem;
+  transform-origin: bottom center;
+  will-change: transform, opacity;
+  user-select: none;
+}
+
+@media (min-width: 768px) {
+  .fan-card {
+    width: 13rem;
+    height: 26rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .fan-card {
+    width: 14rem;
+    height: 28rem;
+  }
+}
+
+/* Scroll Fade Up Effect */
+.fade-up-element {
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes floatMascot {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-16px); }
+}
+
+.animate-mascot-float {
+  animation: floatMascot 4s ease-in-out infinite alternate;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.35s ease-out forwards;
+}
+
